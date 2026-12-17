@@ -1,0 +1,75 @@
+server:
+  port: ${SERVER_PORT:8081}
+
+spring:
+  application:
+    name: skillproof
+  autoconfigure:
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:skillproof}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+    show-sql: false
+  jackson:
+    default-property-inclusion: non_null
+
+skillproof:
+  # 默认 prod：未显式设置 APP_ENV 时按生产要求 fail-closed（必须 ENGINE_MODE=runner + 强 JWT_SECRET），
+  # 本地开发/演示请显式设置 APP_ENV=dev（见 README）。
+  env: ${APP_ENV:prod}
+  jwt:
+    secret: ${JWT_SECRET:skillproof-dev-secret-key-change-in-production-0123456789abcdef}
+    expire-hours: ${JWT_EXPIRE_HOURS:8}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  engine:
+    mode: ${ENGINE_MODE:mock}
+  runner:
+    enabled: ${RUNNER_ENABLED:true}
+    fixtures-dir: ${RUNNER_FIXTURES_DIR:src/test/resources/fixtures}
+    work-dir: ${RUNNER_WORK_DIR:./data/evidence}
+    timeout-seconds: ${RUNNER_TIMEOUT_SECONDS:150}
+    node-command: ${RUNNER_NODE:node}
+    npm-command: ${RUNNER_NPM:npm}
+    playwright-enabled: ${RUNNER_PLAYWRIGHT:true}
+    allow-local-file: ${RUNNER_ALLOW_LOCAL_FILE:false}
+    allowed-local-roots: ${RUNNER_ALLOWED_LOCAL_ROOTS:}
+    allowed-git-hosts: ${RUNNER_ALLOWED_GIT_HOSTS:}
+  storage:
+    type: ${EVIDENCE_STORAGE:local}
+    endpoint: ${OBS_ENDPOINT:}
+    bucket: ${OBS_BUCKET:}
+    access-key: ${OBS_ACCESS_KEY:}
+    secret-key: ${OBS_SECRET_KEY:}
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+  ai-review:
+    enabled: ${AI_REVIEW_ENABLED:false}
+    base-url: ${AI_REVIEW_BASE_URL:}
+    api-key: ${AI_REVIEW_API_KEY:}
+    model: ${AI_REVIEW_MODEL:}
+    timeout-seconds: ${AI_REVIEW_TIMEOUT_SECONDS:30}
+
+# 业务日志由 JsonLogEncoder 输出为单行 JSON；不开启 security DEBUG，不打印 SQL，关闭生成密码日志
+logging:
+  level:
+    root: INFO
+    com.skillproof: INFO
+    org.springframework.security: INFO
+    org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration: OFF
+    org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration: OFF
+    org.hibernate.SQL: WARN

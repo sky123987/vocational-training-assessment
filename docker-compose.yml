@@ -1,0 +1,19 @@
+services:
+  redis:
+    # Docker Hub 在当前网络不可达；默认走已验证可用的 DaoCloud 镜像，可设置 REDIS_IMAGE 覆盖。
+    image: ${REDIS_IMAGE:-docker.m.daocloud.io/library/redis:7-alpine}
+    container_name: skillproof-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - skillproof-redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  skillproof-redis-data:

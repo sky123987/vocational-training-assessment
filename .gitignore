@@ -1,0 +1,32 @@
+# IDE / local agent tooling
+.idea/
+**/.idea/
+.arts/
+.codeartsdoer/
+.security/
+*.iml
+
+# Build output and dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.class
+
+# Local runtime data, evidence and temporary verification files
+backend/data/
+data/
+backend/compile_run.log
+scripts/*.log
+backend/verify_*_tmp.py
+frontend/.tmp-verify-*.mjs
+
+# Local environment / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS
+.DS_Store
+Thumbs.db

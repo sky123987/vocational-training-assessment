@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WEB-101 响应式商品列表</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Campus Mall</div>
+    <div class="cart-box">购物车 <span id="cart-count">0</span></div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <input id="search-input" class="search" type="search" placeholder="搜索商品" />
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="all">全部</button>
+        <button class="filter" data-category="digital">数码</button>
+        <button class="filter" data-category="book">图书</button>
+      </div>
+    </section>
+
+    <section id="product-grid" class="product-grid"></section>
+
+    <section id="empty-state" class="empty-state" hidden>
+      <div class="empty-icon">◎</div>
+      <h2>没有找到商品</h2>
+      <p>试试更换关键词或筛选条件。</p>
+    </section>
+
+    <section class="cart-panel">
+      <h3>已加入购物车</h3>
+      <ul id="cart-list"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
